@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capivara Clube de Inovação | O Santuário da Criatividade</title>
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-green: #39ff14;
+            --deep-blue: #021a29;
+            --medium-blue: #0a2e45;
+            --tech-white: #e6f1ff;
+            --overlay-dark: rgba(2, 26, 41, 0.95);
+            --glass-border: rgba(57, 255, 20, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--deep-blue);
+            color: var(--tech-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(2, 26, 41, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--neon-green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--tech-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        /* Destaque para os novos links */
+        .nav-links a.highlight-link {
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: rgba(57, 255, 20, 0.1);
+        }
+
+        .nav-links a.highlight-link:hover {
+            background: var(--neon-green);
+            color: var(--deep-blue);
+        }
+
+        .nav-links a:not(.highlight-link)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--neon-green);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:not(.highlight-link)::hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-green);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            cursor: pointer;
+        }
+
+        /* --- Hero Section & Dome Animation --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 120px 20px 40px;
+            background: radial-gradient(circle at 50% 40%, var(--medium-blue) 0%, var(--deep-blue) 70%);
+            overflow: hidden;
+        }
+
+        /* Grid Background Effect */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(rgba(57, 255, 20, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57, 255, 20, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            z-index: 0;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) scale(2);
+        }
+
+        .welcome-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            z-index: 2;
+            color: var(--tech-white);
+            background: rgba(2, 26, 41, 0.6);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .welcome-text span {
+            color: var(--neon-green);
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .dome-wrapper {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 2rem;
+        }
+
+        .dome-container {
+            width: 280px;
+            height: 280px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .dome-container:hover {
+            transform: scale(1.02);
+        }
+
+        .dome-glass {
+            width: 100%;
+            height: 100%;
+            border-radius: 50% 50% 0 0; /* Formato de domo */
+            background: linear-gradient(180deg, rgba(57, 255, 20, 0.15) 0%, rgba(2, 26, 41, 0.4) 100%);
+            border: 2px solid var(--neon-green);
+            border-bottom: none;
+            box-shadow: 
+                0 0 30px var(--neon-green), 
+                inset 0 10px 40px rgba(57, 255, 20, 0.2);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(3px);
+            transform-origin: bottom center;
+        }
+
+        .dome-content {
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.8s ease 0.4s;
+            z-index: 5;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 40px;
+        }
+
+        .capy-tech-icon {
+            font-size: 4rem;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px var(--neon-green));
+        }
+
+        /* Estado "Aberto" do Domo */
+        .dome-open .dome-glass {
+            transform: scale(1.8) translateY(-50px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .dome-open .dome-content {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .click-hint {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: var(--neon-green);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            animation: pulse 2s infinite;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            z-index: 2;
+        }
+        
+        .hero h1 span {
+            color: var(--neon-green);
+            text-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            color: #b0c4de;
+            z-index: 2;
+        }
+
+        .cta-button {
+            padding: 18px 45px;
+            background: transparent;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-radius: 4px;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            z-index: 2;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: var(--neon-green);
+            transition: left 0.4s;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            color: var(--deep-blue);
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.4);
+        }
+
+        /* --- Sections General --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            text-align: center;
+            color: var(--tech-white);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--neon-green);
+            margin: 15px auto 0;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* --- Problem vs Solution --- */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card.bad { border-left: 4px solid #ff4444; }
+        .card.good { 
+            border-left: 4px solid var(--neon-green); 
+            background: rgba(57, 255, 20, 0.02);
+        }
+
+        .card h3 { margin-bottom: 25px; font-size: 1.8rem; display: flex; align-items: center; gap: 10px; }
+        .card ul { list-style: none; }
+        .card ul li { margin-bottom: 18px; display: flex; align-items: center; font-size: 1.1rem; }
+        .card ul li i { margin-right: 15px; width: 25px; text-align: center; }
+
+        /* --- Methodology (4 Seasons) --- */
+        .methodology-bg {
+            background: linear-gradient(to bottom, var(--deep-blue), var(--medium-blue));
+        }
+
+        .methodology-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            text-align: center;
+            background: rgba(2, 26, 41, 0.6);
+            padding: 30px 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(57, 255, 20, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step:hover { 
+            transform: translateY(-10px); 
+            border-color: var(--neon-green);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .step i {
+            font-size: 3rem;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .step h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .step p {
+            font-size: 0.95rem;
+            color: #ccc;
+        }
+
+        /* --- Startups Portfolio (New) --- */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--neon-green);
+            color: var(--tech-white);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--neon-green);
+            color: var(--deep-blue);
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .startup-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .startup-card:hover {
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.1);
+            border-color: var(--neon-green);
+        }
+
+        .startup-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(2, 26, 41, 0.8);
+        }
+
+        .startup-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .startup-logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: var(--medium-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            font-size: 1.5rem;
+        }
+
+        .startup-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--tech-white);
+        }
+
+        .toggle-icon {
+            color: var(--neon-green);
+            transition: transform 0.3s;
+        }
+
+        .startup-card.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .startup-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .startup-card.active .startup-content {
+            max-height: 600px; /* Increased for new content */
+            border-top: 1px solid rgba(57, 255, 20, 0.1);
+        }
+
+        .content-padding {
+            padding: 20px;
+        }
+
+        .detail-row {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .detail-row strong {
+            color: var(--neon-green);
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            margin-right: 5px;
+        }
+
+        .status-mvp {
+            background: rgba(255, 165, 0, 0.2);
+            color: orange;
+            border: 1px solid orange;
+        }
+
+        .status-traction {
+            background: rgba(57, 255, 20, 0.2);
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+        }
+        
+        .status-vertical {
+            background: rgba(0, 191, 255, 0.2);
+            color: deepskyblue;
+            border: 1px solid deepskyblue;
+        }
+
+        .contact-btn-small {
+            display: inline-block;
+            margin-top: 10px;
+            margin-right: 10px; /* Added spacing for multiple buttons */
+            padding: 8px 15px;
+            border: 1px solid var(--tech-white);
+            color: var(--tech-white);
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .contact-btn-small:hover {
+            background: var(--tech-white);
+            color: var(--deep-blue);
+        }
+
+        /* --- Social Proof --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial {
+            background: #05101a;
+            padding: 30px;
+            border-radius: 8px;
+            font-style: italic;
+            border: 1px solid #1a3c52;
+            position: relative;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .testimonial::before {
+            content: '\201C';
+            font-size: 4rem;
+            color: var(--neon-green);
+            opacity: 0.2;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-family: serif;
+        }
+
+        .author {
+            margin-top: 20px;
+            font-weight: 700;
+            color: var(--neon-green);
+            font-style: normal;
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- Footer & Contacts --- */
+        footer {
+            background: #000;
+            padding: 80px 10% 40px;
+            text-align: center;
+            border-top: 1px solid #1a3c52;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .social-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--tech-white);
+            font-size: 1.4rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--neon-green);
+            color: var(--deep-blue);
+            transform: scale(1.1) rotate(360deg);
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 20px;
+            border-top: 1px solid #111;
+            padding-top: 20px;
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            z-index: 2000;
+            transition: transform 0.3s;
+            text-decoration: none;
+            border: 2px solid white;
+        }
+        
+        .whatsapp-float:hover { 
+            transform: scale(1.1); 
+            box-shadow: 0 0 20px #25d366;
+        }
+
+        /* --- Capivara Gallery (Updated for Dual Panels) --- */
+        .capybara-gallery-section {
+            padding: 60px 5%;
+            background: var(--medium-blue);
+        }
+        
+        /* New Interaction Header Styling */
+        .interaction-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(2, 26, 41, 0.4);
+            border-radius: 15px;
+            border: 1px solid rgba(57, 255, 20, 0.1);
+        }
+
+        .interaction-header h3 {
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .input-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .input-wrapper input {
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 2px solid var(--neon-green);
+            background: rgba(2, 26, 41, 0.8);
+            color: white;
+            font-size: 1rem;
+            width: 300px;
+            max-width: 100%;
+            outline: none;
+            transition: box-shadow 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+        }
+
+        .input-wrapper button {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            background: var(--neon-green);
+            color: var(--deep-blue);
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-wrapper button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        /* Dual Panels Layout */
+        .panels-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .panel {
+            flex: 1;
+            background: rgba(2, 26, 41, 0.6);
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel h4 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--neon-green);
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(57, 255, 20, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            flex-grow: 1;
+            align-content: start;
+        }
+
+        .empty-msg {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: #777;
+            font-style: italic;
+            margin-top: 50px;
+        }
+
+        .capybara-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.5s ease-in-out;
+            padding: 5px; /* Compactar item */
+            position: relative; /* For badge positioning */
+        }
+
+        .capybara-item:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Score Badge */
+        .score-badge {
+            position: absolute;
+            top: -5px;
+            right: 15px;
+            background-color: var(--neon-green);
+            color: var(--deep-blue);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            border: 2px solid var(--deep-blue);
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        /* Show badge when score > 0 */
+        .capybara-item[data-score]:not([data-score="0"]) .score-badge {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Remove Button */
+        .remove-btn {
+            position: absolute;
+            top: -5px;
+            left: 15px;
+            background-color: #ff4444;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            z-index: 10;
+            border: 2px solid var(--deep-blue);
+        }
+
+        #selectionGrid .capybara-item:hover .remove-btn {
+            display: flex;
+        }
+
+        /* Speech Bubble Compacto */
+        .speech-bubble {
+            background-color: var(--neon-green);
+            color: var(--deep-blue);
+            padding: 6px 10px; /* Reduzido em ~60% */
+            border-radius: 12px;
+            margin-bottom: 8px; /* Margem reduzida */
+            position: relative;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem; /* Fonte menor */
+            box-shadow: 0 3px 8px rgba(57, 255, 20, 0.3);
+            transition: background-color 0.5s, color 0.5s, box-shadow 0.5s;
+            white-space: nowrap; /* Evitar quebra de linha em bubbles pequenos */
+        }
+
+        .speech-bubble i {
+            font-size: 0.9rem; /* Ícone interno menor */
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; /* Seta ajustada */
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 8px 8px 0; /* Seta menor */
+            border-style: solid;
+            border-color: var(--neon-green) transparent transparent transparent;
+            transition: border-color 0.5s;
+        }
+
+        /* Paw Icon Compacto */
+        .big-paw-icon {
+            font-size: 3rem; /* Reduzido de 7rem para 3rem (~60% menor) */
+            color: var(--neon-green);
+            margin-top: 5px;
+            filter: drop-shadow(0 0 5px rgba(57, 255, 20, 0.3));
+            transition: color 0.5s, transform 0.3s;
+        }
+        
+        .capybara-item:hover .big-paw-icon {
+            transform: scale(1.1);
+        }
+
+        /* --- Bank of Hours Section Styles --- */
+        .bank-hours-section {
+            background: linear-gradient(135deg, rgba(10, 46, 69, 0.9) 0%, rgba(2, 26, 41, 0.95) 100%);
+            padding: 80px 10%;
+            text-align: center;
+            border-top: 1px solid rgba(57, 255, 20, 0.1);
+            border-bottom: 1px solid rgba(57, 255, 20, 0.1);
+        }
+
+        .mad-libs-form {
+            max-width: 800px;
+            margin: 40px auto;
+            font-size: 1.2rem;
+            line-height: 2.2;
+            color: #ccc;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(57, 255, 20, 0.2);
+        }
+
+        .mad-libs-form select,
+        .mad-libs-form input {
+            background: rgba(0, 0, 0, 0.3); /* Slightly darker bg for contrast */
+            border: none;
+            border-bottom: 2px solid var(--neon-green);
+            color: #ffffff; /* Bright white for better contrast */
+            font-size: 1.1rem;
+            padding: 5px 10px;
+            margin: 0 5px;
+            font-weight: bold;
+            outline: none;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .mad-libs-form select {
+            cursor: pointer;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.5); /* For dropdown readability */
+        }
+        
+        /* Dropdown options styling */
+        .mad-libs-form option {
+            background-color: var(--deep-blue);
+            color: #fff;
+        }
+
+        .mad-libs-form input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: normal;
+        }
+
+        .mad-libs-form input:focus,
+        .mad-libs-form select:focus {
+            background: rgba(57, 255, 20, 0.1);
+            box-shadow: 0 4px 10px rgba(57, 255, 20, 0.2);
+            border-bottom-width: 3px;
+        }
+
+        .credit-display {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--tech-white);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .credit-value {
+            color: var(--neon-green);
+            font-size: 2rem;
+        }
+        
+        /* --- Ranking Table Styles --- */
+        .ranking-container {
+            max-width: 800px;
+            margin: 50px auto 0;
+            background: rgba(2, 26, 41, 0.8);
+            border-radius: 15px;
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            overflow: hidden;
+        }
+        
+        .ranking-header {
+            background: rgba(57, 255, 20, 0.1);
+            padding: 15px;
+            color: var(--neon-green);
+            font-weight: bold;
+            display: grid;
+            grid-template-columns: 0.5fr 1.5fr 1fr 1.5fr 1fr;
+            text-align: center;
+            border-bottom: 1px solid rgba(57, 255, 20, 0.2);
+        }
+        
+        .ranking-row {
+            display: grid;
+            grid-template-columns: 0.5fr 1.5fr 1fr 1.5fr 1fr;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            align-items: center;
+            text-align: center;
+            transition: background 0.3s;
+        }
+        
+        .ranking-row:hover {
+            background: rgba(255,255,255,0.03);
+        }
+        
+        .rank-medal {
+            font-size: 1.2rem;
+        }
+        
+        .rank-name {
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .rank-capicoins {
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+        
+        @media(max-width: 768px) {
+            .ranking-header, .ranking-row {
+                grid-template-columns: 0.5fr 2fr 1fr; /* Simplified for mobile */
+                font-size: 0.9rem;
+            }
+            .hide-mobile {
+                display: none;
+            }
+        }
+
+        /* Keyframes */
+        @keyframes pulse {
+            0% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.6; transform: scale(1); }
+        }
+
+        /* Responsive Adjustments */
+        @media(max-width: 768px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .dome-container { width: 220px; height: 220px; }
+            section { padding: 60px 5%; }
+            .panels-container { flex-direction: column; }
+            .panel { width: 100%; }
+            .welcome-text { font-size: 1rem; }
+            .input-wrapper input { width: 100%; }
+            .mad-libs-form { font-size: 1rem; padding: 20px; line-height: 2.5; }
+            .mad-libs-form input, .mad-libs-form select { width: 100%; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-microchip"></i> Capivara Clube
+        </div>
+        <div class="menu-toggle" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav class="nav-links">
+            <a href="https://drive.google.com/file/d/1iHBGM5vGMXDpx1WZfdJRIt8429GXCCBA/view?usp=sharing" target="_blank" class="highlight-link">Veja nossa apresentação</a>
+            <a href="https://drive.google.com/file/d/1WaePprwsZSPLxsTIqwPGVjT6sor0AN05/view?usp=sharing" target="_blank" class="highlight-link">Nosso Manifesto</a>
+            <a href="#problem">O Problema</a>
+            <a href="#portfolio">Startups</a>
+            <a href="#methodology">Metodologia</a>
+            <a href="#social-proof">Comunidade</a>
+            <a href="#contact">Contato</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        
+        <p class="welcome-text">Visite nosso santuário de inovação. <span id="openDomeText">Clique aqui para entrar</span></p>
+
+        <div class="dome-wrapper">
+            <div class="dome-container" id="domeTrigger">
+                <div class="dome-glass">
+                    <span style="font-size: 3rem; color: var(--neon-green); opacity: 0.8;">
+                        <i class="fas fa-lock"></i>
+                    </span>
+                </div>
+                <div class="dome-content">
+                    <!-- Adicionado ícone de Pata (Capivara) junto ao ícone de tecnologia -->
+                    <div style="display: flex; gap: 15px; align-items: center; justify-content: center;">
+                        <i class="fas fa-paw capy-tech-icon" style="font-size: 3rem;"></i>
+                        <i class="fas fa-users-cog capy-tech-icon" style="font-size: 3rem;"></i>
+                    </div>
+                    <h3 style="color: var(--neon-green); text-transform: uppercase;">Acesso Liberado</h3>
+                </div>
+            </div>
+            <p class="click-hint" id="clickHint">Toque no Domo para Entrar</p>
+        </div>
+
+        <h1>Onde a <span id="typing-text">Inovação</span><br>encontra abrigo</h1>
+        <p>Um ecossistema anti-frágil. Foco na entrada, não na saída. Junte-se ao bando das Capivaras Tecnológicas.</p>
+        
+        <a href="https://wa.me/5531999572799?text=Ol%C3%A1%2C%20fiquei%20interessado%20em%20fazer%20parte%20do%20bando%20do%20Clube%20Capivara%20de%20Inova%C3%A7%C3%A3o." class="cta-button" target="_blank">
+            <i class="fab fa-whatsapp"></i> Fazer Parte do Bando
+        </a>
+    </section>
+
+    <!-- Capybara Gallery Section (Updated Structure) -->
+    <section class="capybara-gallery-section" id="capyGallerySection">
+        
+        <!-- Interaction Header -->
+        <div class="interaction-header">
+            <h3>O que você acha que não pode faltar em nossa comunidade?<br><span style="font-size: 0.8em; opacity: 0.8;">(Em uma palavra)</span></h3>
+            <p style="color: #ccc; margin-bottom: 20px; font-size: 0.9rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Clique na pegada que faz a diferença na sua jornada para destacá-la. <strong style="color: var(--neon-green);">Clique novamente para votar e aumentar a relevância!</strong>
+            </p>
+            <div class="input-wrapper">
+                <input type="text" id="communityInput" placeholder="Digite aqui o que falta em nossa comunidade...">
+                <button id="addIdeaBtn">Enviar Sugestão <i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <div class="panels-container">
+            <!-- Panel 1: Caminhos Disponíveis -->
+            <div class="panel" id="availablePanel">
+                <h4><i class="fas fa-map-signs"></i> Caminhos Disponíveis</h4>
+                <div class="panel-grid" id="availableGrid">
+                    <!-- Items start here -->
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-lightbulb"></i> Inovação</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-brain"></i> Ideia</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-bullseye"></i> Propósito</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-laptop-code"></i> Tecnologia</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-chart-bar"></i> Negócio</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-code"></i> Dev</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-globe"></i> Mercado</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-handshake"></i> Networking</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-rocket"></i> Startup</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-bullhorn"></i> Marketing</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-robot"></i> I.A.</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-handshake-simple"></i> Parceria</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-door-open"></i> Oportunidade</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-cube"></i> MVP</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-chart-line"></i> Tração</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-expand-arrows-alt"></i> Escala</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                    <div class="capybara-item" data-score="0">
+                        <div class="score-badge">0</div>
+                        <div class="speech-bubble"><i class="fas fa-seedling"></i> Early Stage</div>
+                        <i class="fas fa-paw big-paw-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 2: Minha Seleção -->
+            <div class="panel" id="selectionPanel">
+                <h4><i class="fas fa-heart"></i> Minha Seleção (Ranking)</h4>
+                <div class="panel-grid" id="selectionGrid">
+                    <p class="empty-msg">Clique nas patas para selecionar e votar...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem vs Solution -->
+    <section id="problem">
+        <h2>Tradicional vs <span>Capivara</span></h2>
+        <div class="comparison-grid">
+            <div class="card bad">
+                <h3><i class="fas fa-times-circle" style="color:#ff4444;"></i> Modelo Tradicional</h3>
+                <ul>
+                    <li><i class="fas fa-filter"></i> Funil de Exclusão (Barreiras altas)</li>
+                    <li><i class="fas fa-chart-line"></i> Obsessão por Exit e Valuation</li>
+                    <li><i class="fas fa-user-slash"></i> Competição Predatória (Shark Tank)</li>
+                    <li><i class="fas fa-skull-crossbones"></i> 90% das Startups morrem cedo</li>
+                </ul>
+            </div>
+            <div class="card good">
+                <h3><i class="fas fa-check-circle" style="color:var(--neon-green);"></i> Modelo Capivara</h3>
+                <ul>
+                    <li><i class="fas fa-door-open"></i> Funil de Inclusão (Barreira Zero)</li>
+                    <li><i class="fas fa-seedling"></i> Santuário de Ideias (Input-First)</li>
+                    <li><i class="fas fa-hands-helping"></i> Colaboração Radical e Segura</li>
+                    <li><i class="fas fa-shield-alt"></i> Anti-Fragilidade pelo Bando</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Startups Portfolio (NEW SECTION) -->
+    <section id="portfolio">
+        <h2>Startups do <span>Bando</span></h2>
+        <p style="text-align: center; margin-bottom: 30px; color: #ccc;">Conheça as iniciativas que já estão sendo aceleradas pelo nosso ecossistema.</p>
+        
+        <div class="portfolio-filters">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="lawtech">Lawtech</button>
+            <button class="filter-btn" data-filter="foodtech">Foodtech</button>
+            <button class="filter-btn" data-filter="edutech">Edutech</button>
+            <button class="filter-btn" data-filter="healthtech">Healthtech</button>
+            <button class="filter-btn" data-filter="social">Impacto Social</button>
+        </div>
+
+        <div class="portfolio-grid" id="startupGrid">
+            <!-- Startups will be injected here via JS -->
+        </div>
+    </section>
+
+    <!-- Methodology -->
+    <section id="methodology" class="methodology-bg">
+        <h2>A Jornada das 4 Estações</h2>
+        <div class="methodology-steps">
+            <div class="step">
+                <i class="fas fa-spa"></i>
+                <h4>1. Santuário</h4>
+                <p>Ideação protegida. Proibido matar ideias com perguntas sobre ROI prematuro.</p>
+            </div>
+            <div class="step">
+                <i class="fas fa-drafting-compass"></i>
+                <h4>2. Arena</h4>
+                <p>Prototipagem colaborativa usando o banco de horas da comunidade.</p>
+            </div>
+            <div class="step">
+                <i class="fas fa-balance-scale"></i>
+                <h4>3. Estruturação</h4>
+                <p>Choque de realidade. Validação jurídica e técnica com KriterIO.</p>
+            </div>
+            <div class="step">
+                <i class="fas fa-graduation-cap"></i>
+                <h4>4. Graduação</h4>
+                <p>Go-to-market. O fundador vira Mentor e Alumni para ajudar os novos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bank of Hours (NEW SECTION) -->
+    <section id="bank-hours" class="bank-hours-section">
+        <h2>Banco de Horas <span>Comunitário</span></h2>
+        <p style="color: #ccc; margin-bottom: 20px;">Ofereça seu talento e ganhe créditos para usar no ecossistema.</p>
+        
+        <div class="mad-libs-form">
+            Eu sou 
+            <select id="role">
+                <option value="membro">membro da comunidade</option>
+                <option value="mentor">mentor</option>
+                <option value="investidor">investidor</option>
+                <option value="apoiador">apoiador</option>
+                <option value="voluntario">voluntário</option>
+            </select>
+            e ofereço 
+            <select id="offerType">
+                <option value="horas">horas de trabalho voluntário</option>
+                <option value="curso">um curso</option>
+                <option value="workshop">um workshop</option>
+                <option value="capital">capital financeiro (investimento)</option>
+                <option value="palestra">uma palestra</option>
+                <option value="recurso_digital">recursos digitais</option>
+                <option value="servico_presencial">serviço presencial</option>
+                <option value="servico_digital">serviço digital</option>
+                <option value="outros">outros</option>
+            </select>.
+            <br>
+            Minha oferta é <input type="text" id="offerDesc" placeholder="descreva sua oferta aqui...">,
+            <br>
+            e o número total que tenho para oferecer é <input type="number" id="offerAmount" placeholder="0" style="width: 80px;">
+            <select id="offerUnit">
+                <option value="horas">horas</option>
+                <option value="unidades">unidades</option>
+                <option value="valor">valor (R$)</option>
+                <option value="outros">outros</option>
+            </select>.
+        </div>
+
+        <div class="credit-display" id="creditDisplay">
+            Ganho Estimado em Créditos: <span class="credit-value" id="creditValue">0</span> Capicoins
+        </div>
+
+        <button id="submitOfferBtn" class="cta-button" style="margin-top: 30px;">
+            <i class="fab fa-whatsapp"></i> Registrar Oferta no Bando
+        </button>
+
+        <!-- Ranking Table -->
+        <h3 style="margin-top: 60px; color: var(--tech-white);"><i class="fas fa-trophy" style="color: gold;"></i> Hall da Fama das Capivaras</h3>
+        <div class="ranking-container">
+            <div class="ranking-header">
+                <div>Rank</div>
+                <div>Nome</div>
+                <div class="hide-mobile">Eu sou...</div>
+                <div class="hide-mobile">Contribuição Principal</div>
+                <div>Capicoins</div>
+            </div>
+            <!-- Ranking Rows (Simulated) -->
+            <div class="ranking-row">
+                <div class="rank-medal">🥇</div>
+                <div class="rank-name">Ana Tech</div>
+                <div class="hide-mobile">Mentor</div>
+                <div class="hide-mobile">Workshop de Pitch</div>
+                <div class="rank-capicoins">5.000</div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-medal">🥈</div>
+                <div class="rank-name">Carlos Dev</div>
+                <div class="hide-mobile">Voluntário</div>
+                <div class="hide-mobile">100h de Código</div>
+                <div class="rank-capicoins">4.200</div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-medal">🥉</div>
+                <div class="rank-name">Bia Design</div>
+                <div class="hide-mobile">Membro</div>
+                <div class="hide-mobile">Identidade Visual</div>
+                <div class="rank-capicoins">3.800</div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-medal">4</div>
+                <div class="rank-name">Roberto Vendas</div>
+                <div class="hide-mobile">Apoiador</div>
+                <div class="hide-mobile">Consultoria CRM</div>
+                <div class="rank-capicoins">2.500</div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-medal">5</div>
+                <div class="rank-name">Lucia Legal</div>
+                <div class="hide-mobile">Mentor</div>
+                <div class="hide-mobile">Mentoria Jurídica</div>
+                <div class="rank-capicoins">2.100</div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-medal">6</div>
+                <div class="rank-name">Pedro Data</div>
+                <div class="hide-mobile">Membro</div>
+                <div class="hide-mobile">Análise de Dados</div>
+                <div class="rank-capicoins">1.800</div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-medal">7</div>
+                <div class="rank-name">Fernanda Mkt</div>
+                <div class="hide-mobile">Voluntário</div>
+                <div class="hide-mobile">Gestão Redes Sociais</div>
+                <div class="rank-capicoins">1.500</div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-medal">8</div>
+                <div class="rank-name">Jorge Invest</div>
+                <div class="hide-mobile">Investidor</div>
+                <div class="hide-mobile">Capital Semente</div>
+                <div class="rank-capicoins">1.200</div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-medal">9</div>
+                <div class="rank-name">Mariana UX</div>
+                <div class="hide-mobile">Apoiador</div>
+                <div class="hide-mobile">Teste de Usabilidade</div>
+                <div class="rank-capicoins">950</div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-medal">10</div>
+                <div class="rank-name">Felipe Agro</div>
+                <div class="hide-mobile">Membro</div>
+                <div class="hide-mobile">Validação de Campo</div>
+                <div class="rank-capicoins">800</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section id="social-proof">
+        <h2>O Que Diz o Bando</h2>
+        <div class="testimonials-grid" id="testimonialsGrid">
+            <!-- Os primeiros depoimentos serão carregados via JS -->
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button id="loadTestimonialsBtn" class="cta-button">
+                Ver Mais Depoimentos <i class="fas fa-plus"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h2 style="font-size: 2rem;">Conecte-se com a Liderança</h2>
+        <p style="margin-bottom: 40px; color: #aaa;">Dr. Guilherme Camara & Time Os Caras da TI</p>
+        
+        <div class="social-icons">
+            <a href="https://linkedin.com/in/gcamara" target="_blank" class="social-btn" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://youtube.com/@gcamara" target="_blank" class="social-btn" title="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://instagram.com/camarapericias" target="_blank" class="social-btn" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+
+        <div class="footer-copy">
+            &copy; 2025 Capivara Clube de Inovação. Powered by Vetor Norte & KriterIO.
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5531999572799" class="whatsapp-float" target="_blank" title="Fale no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Animation for the Dome
+        const domeTrigger = document.getElementById('domeTrigger');
+        const clickHint = document.getElementById('clickHint');
+        const openDomeText = document.getElementById('openDomeText');
+
+        function openDome() {
+            if(domeTrigger) {
+                domeTrigger.classList.add('dome-open');
+                if(clickHint) clickHint.style.display = 'none';
+                console.log('Santuário Aberto!');
+            }
+        }
+
+        if(domeTrigger) {
+            domeTrigger.addEventListener('click', openDome);
+        }
+        
+        if(openDomeText) {
+            openDomeText.addEventListener('click', openDome);
+        }
+
+        // Mobile Menu Toggle (Simple implementation)
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+
+        if(mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                // Toggle display for demo purposes
+                if (navLinks.style.display === 'flex') {
+                    navLinks.style.display = 'none';
+                } else {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '70px';
+                    navLinks.style.right = '5%';
+                    navLinks.style.background = 'rgba(2, 26, 41, 0.95)';
+                    navLinks.style.padding = '20px';
+                    navLinks.style.borderRadius = '10px';
+                    navLinks.style.border = '1px solid var(--neon-green)';
+                }
+            });
+        }
+
+        // --- Interaction Logic: Move, Color & Vote ---
+        const addIdeaBtn = document.getElementById('addIdeaBtn');
+        const communityInput = document.getElementById('communityInput');
+        const availableGrid = document.getElementById('availableGrid');
+        const selectionGrid = document.getElementById('selectionGrid');
+        const emptyMsg = document.querySelector('.empty-msg');
+
+        // Helper: Random Color Generator
+        function getRandomColor() {
+            const colors = ['#FF5733', '#33FF57', '#3357FF', '#FF33A1', '#A133FF', '#33FFF5', '#F5FF33', '#39ff14'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Function to sort Selection Grid by Score (Descending)
+        function sortSelectionGrid() {
+            const items = Array.from(selectionGrid.children).filter(child => child.classList.contains('capybara-item'));
+            
+            items.sort((a, b) => {
+                const scoreA = parseInt(a.dataset.score) || 0;
+                const scoreB = parseInt(b.dataset.score) || 0;
+                return scoreB - scoreA; // Descending order
+            });
+
+            // Re-append items in new order
+            items.forEach(item => selectionGrid.appendChild(item));
+        }
+
+        // Function to handle moving/voting items
+        function handleItemClick(item) {
+            const parentGrid = item.parentElement;
+            
+            // Logic 1: Move from Available to Selection
+            if (parentGrid.id === 'availableGrid') {
+                // Initialize score to 1 if coming from available
+                let currentScore = 1;
+                item.dataset.score = currentScore;
+                item.querySelector('.score-badge').textContent = currentScore;
+
+                // Move visual elements
+                selectionGrid.appendChild(item);
+                
+                // Add Remove Button if not exists
+                if (!item.querySelector('.remove-btn')) {
+                    const removeBtn = document.createElement('div');
+                    removeBtn.className = 'remove-btn';
+                    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    removeBtn.onclick = (e) => {
+                        e.stopPropagation(); // Prevent triggering vote
+                        item.dataset.score = 0;
+                        item.querySelector('.score-badge').textContent = 0;
+                        availableGrid.appendChild(item);
+                        checkEmptyMessage();
+                    };
+                    item.appendChild(removeBtn);
+                }
+
+                changeItemColor(item);
+                checkEmptyMessage();
+                sortSelectionGrid(); // Initial sort
+            } 
+            // Logic 2: Vote in Selection Grid
+            else if (parentGrid.id === 'selectionGrid') {
+                // Increment score
+                let currentScore = parseInt(item.dataset.score) || 0;
+                currentScore++;
+                item.dataset.score = currentScore;
+                item.querySelector('.score-badge').textContent = currentScore;
+                
+                // Visual feedback for vote
+                changeItemColor(item);
+                
+                // Re-sort based on new score
+                sortSelectionGrid();
+            }
+        }
+
+        function changeItemColor(item) {
+            const bubble = item.querySelector('.speech-bubble');
+            const pawIcon = item.querySelector('.big-paw-icon');
+            const newColor = getRandomColor();
+            
+            bubble.style.backgroundColor = newColor;
+            pawIcon.style.color = newColor;
+            item.querySelector('.score-badge').style.backgroundColor = newColor;
+            
+            if (newColor === '#33FF57' || newColor === '#33FFF5' || newColor === '#F5FF33' || newColor === '#39ff14') {
+                bubble.style.color = '#021a29';
+                item.querySelector('.score-badge').style.color = '#021a29';
+            } else {
+                bubble.style.color = '#ffffff';
+                item.querySelector('.score-badge').style.color = '#ffffff';
+            }
+
+            const after = bubble.querySelector('::after');
+            if(after) {
+                    after.style.borderColor = `${newColor} transparent transparent transparent`;
+            }
+        }
+
+        function checkEmptyMessage() {
+            // Check if there are any capybara-items in selection grid
+            const hasItems = selectionGrid.querySelectorAll('.capybara-item').length > 0;
+            if (hasItems) {
+                emptyMsg.style.display = 'none';
+            } else {
+                emptyMsg.style.display = 'block';
+            }
+        }
+
+        // Add Event Listeners to Initial Items
+        document.querySelectorAll('.capybara-item').forEach(item => {
+            item.addEventListener('click', () => handleItemClick(item));
+        });
+
+        // Add Idea Logic
+        addIdeaBtn.addEventListener('click', () => {
+            const userText = communityInput.value.trim();
+            if(!userText) {
+                alert('Por favor, digite uma sugestão!');
+                return;
+            }
+
+            // WhatsApp
+            const waNumber = "5531999572799";
+            const waText = encodeURIComponent(`Olá, minha contribuição é essa palavra: ${userText}. Quero conhecer mais sobre o Capivara Clube?`);
+            window.open(`https://wa.me/${waNumber}?text=${waText}`, '_blank');
+
+            // Add Item
+            const newItem = document.createElement('div');
+            newItem.className = 'capybara-item';
+            newItem.dataset.score = 0;
+            newItem.innerHTML = `
+                <div class="score-badge">0</div>
+                <div class="speech-bubble">
+                    <i class="fas fa-comment-dots"></i> ${userText}
+                </div>
+                <i class="fas fa-paw big-paw-icon"></i>
+            `;
+            
+            newItem.addEventListener('click', () => handleItemClick(newItem));
+            availableGrid.appendChild(newItem);
+            communityInput.value = '';
+        });
+
+        // --- Bank of Hours Logic ---
+        const roleSelect = document.getElementById('role');
+        const offerTypeSelect = document.getElementById('offerType');
+        const offerDescInput = document.getElementById('offerDesc');
+        const offerAmountInput = document.getElementById('offerAmount');
+        const offerUnitSelect = document.getElementById('offerUnit');
+        const creditDisplay = document.getElementById('creditDisplay');
+        const creditValueSpan = document.getElementById('creditValue');
+        const submitOfferBtn = document.getElementById('submitOfferBtn');
+
+        function calculateCredits() {
+            const amount = parseFloat(offerAmountInput.value) || 0;
+            const unit = offerUnitSelect.value;
+            let multiplier = 1;
+
+            // Simple gamification logic
+            if (unit === 'horas') multiplier = 10; // 1 hour = 10 Capicoins
+            else if (unit === 'unidades') multiplier = 50; // 1 unit = 50 Capicoins
+            else if (unit === 'valor') multiplier = 0.1; // 1 BRL = 0.1 Capicoins
+            else multiplier = 5;
+
+            const credits = Math.round(amount * multiplier);
+            
+            if (credits > 0) {
+                creditValueSpan.textContent = credits;
+                creditDisplay.style.opacity = 1;
+            } else {
+                creditDisplay.style.opacity = 0;
+            }
+        }
+
+        offerAmountInput.addEventListener('input', calculateCredits);
+        offerUnitSelect.addEventListener('change', calculateCredits);
+
+        submitOfferBtn.addEventListener('click', () => {
+            const role = roleSelect.value;
+            const offerType = offerTypeSelect.options[offerTypeSelect.selectedIndex].text;
+            const offerDesc = offerDescInput.value;
+            const amount = offerAmountInput.value;
+            const unit = offerUnitSelect.value;
+
+            if (!offerDesc || !amount) {
+                alert('Por favor, preencha a descrição e a quantidade da sua oferta!');
+                return;
+            }
+
+            const message = `Olá! Eu sou ${role} e ofereço ${offerType}. Minha oferta é: "${offerDesc}", e o número total que tenho para oferecer é ${amount} ${unit}.`;
+            const waUrl = `https://wa.me/5531999572799?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        });
+
+
+        // --- STARTUP PORTFOLIO LOGIC ---
+        const startupsData = [
+            {
+                name: "KriterIO",
+                category: "lawtech",
+                icon: "fa-calculator",
+                stage: "MVP",
+                idea: "Calculadoras inteligentes para avaliação de campo.",
+                mvp: "Web App funcional com algoritmos de cálculo pericial.",
+                traction: "Validação com primeiros usuários técnicos.",
+                links: [
+                    { label: "Página de Teste", url: "https://periciascamara.editoraviva.art.br/kriterio_webapp/" }
+                ]
+            },
+            {
+                name: "Veridicus I.A",
+                category: "lawtech",
+                icon: "fa-balance-scale",
+                stage: "MVP",
+                idea: "Sistema operacional inteligente de gestão de nomeações judiciais.",
+                mvp: "Dashboard de controle de prazos e documentos.",
+                traction: "Testes pilotos em varas locais.",
+                links: [
+                    { label: "Landing Page", url: "https://www.periciascamara.editoraviva.art.br/veridicusinteligencia" },
+                    { label: "One Page Pitch", url: "http://periciascamara.editoraviva.art.br/veridicusinteligencia/onepagepitch/" }
+                ]
+            },
+            {
+                name: "Plataforma Perícia Justa",
+                category: "lawtech",
+                icon: "fa-gavel",
+                stage: "MVP",
+                idea: "Avaliação de direito social acelerada com I.A.",
+                mvp: "Triagem automatizada de casos.",
+                traction: "Parcerias iniciais com escritórios.",
+                links: [
+                    { label: "Landing Page", url: "https://periciascamara.editoraviva.art.br/saaspericiajusta" },
+                    { label: "One Page Pitch", url: "https://periciascamara.editoraviva.art.br/saaspericiajusta/onepagepitchsaaspericiajusta.html" }
+                ]
+            },
+            {
+                name: "Instituto Perícia Justa",
+                category: "social",
+                icon: "fa-hands-helping",
+                stage: "MVP",
+                idea: "Negócio de propósito social para hipovulneráveis.",
+                mvp: "Atendimentos pro-bono estruturados.",
+                traction: "Formação da rede de apoio.",
+                links: [
+                    { label: "Landing Page", url: "https://periciascamara.editoraviva.art.br/periciajusta" },
+                    { label: "One Page Pitch", url: "https://periciascamara.editoraviva.art.br/periciajusta/onepagepericiajusta.html" }
+                ]
+            },
+            {
+                name: "Pizza Móvel",
+                category: "foodtech",
+                icon: "fa-pizza-slice",
+                stage: "Tração",
+                idea: "Foodtech de mobilidade gastronômica.",
+                mvp: "Unidades móveis operacionais.",
+                traction: "Operação ativa com receita recorrente.",
+                links: [
+                    { label: "Acessar Blog", url: "https://editoraviva.art.br/blog" }
+                ]
+            },
+            {
+                name: "HHrobots",
+                category: "lawtech",
+                icon: "fa-robot",
+                stage: "MVP",
+                idea: "Mensageria inteligente e automação.",
+                mvp: "Bots de atendimento configuráveis.",
+                traction: "Implementação em clientes beta.",
+                links: [
+                    { label: "Landing Page", url: "https://hhrobots.wordpress.com/" }
+                ]
+            },
+            {
+                name: "Capivara Clube",
+                category: "edutech",
+                icon: "fa-users",
+                stage: "MVP",
+                idea: "Ecossistema de inovação anti-frágil.",
+                mvp: "Comunidade ativa e banco de horas.",
+                traction: "Crescimento orgânico de membros.",
+                links: [
+                    { label: "Landing Page", url: "https://periciascamara.editoraviva.art.br/clubecapivara" }
+                ]
+            },
+            {
+                name: "Pronto Pass",
+                category: "healthtech",
+                icon: "fa-ambulance",
+                stage: "MVP",
+                idea: "Comunicação assertiva para urgências e emergências.",
+                mvp: "App de alerta e ficha médica rápida.",
+                traction: "Testes de usabilidade em andamento.",
+                links: [
+                    { label: "Testar Aplicativo", url: "https://gemini.google.com/share/a752964ec487" }
+                ]
+            },
+            {
+                name: "Editora Viva (LeanPub)",
+                category: "edutech",
+                icon: "fa-book-reader",
+                stage: "MVP",
+                idea: "Processo ágil de edição de livros e ebooks digitais.",
+                mvp: "Plataforma de publicação rápida.",
+                traction: "Primeiros autores publicados."
+            },
+            {
+                name: "Clube de Vantagens Lagoa Santa",
+                category: "social",
+                icon: "fa-ticket-alt",
+                stage: "MVP",
+                idea: "Fomento ao turismo regional com cartão de benefícios contactless.",
+                mvp: "Parceria com Bureau of Tourism.",
+                traction: "Cadastro inicial de estabelecimentos."
+            },
+            {
+                name: "Mídia Indoor & Cardápio Digital",
+                category: "foodtech",
+                icon: "fa-tv",
+                stage: "MVP",
+                idea: "Sistema de digital signage para anúncios e cardápios digitais.",
+                mvp: "Displays instalados em pontos piloto.",
+                traction: "Validação de engajamento visual."
+            },
+            {
+                name: "Make Food Service",
+                category: "foodtech",
+                icon: "fa-truck-loading",
+                stage: "MVP",
+                idea: "Estação de trabalho móvel com pia e fogão para eventos.",
+                mvp: "Protótipo funcional de estação móvel.",
+                traction: "Testes em feiras gastronômicas."
+            },
+            // --- NOVA STARTUP ---
+            {
+                name: "Clube Viver Vida Valorizada",
+                category: "healthtech",
+                icon: "fa-heartbeat",
+                stage: "MVP",
+                idea: "Plataforma de gestão de crônicos e programas de saúde.",
+                mvp: "Plataforma de profissionais do cuidado médicos, fisioterapia, psicólogos, educadores físicos.",
+                traction: "Buscando tração."
+            }
+        ];
+
+        const startupGrid = document.getElementById('startupGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderStartups(filter = 'all') {
+            startupGrid.innerHTML = '';
+            
+            const filteredData = filter === 'all' 
+                ? startupsData 
+                : startupsData.filter(s => s.category === filter);
+
+            filteredData.forEach(startup => {
+                const card = document.createElement('div');
+                card.className = 'startup-card';
+                // Add fade-in animation
+                card.style.animation = 'fadeIn 0.5s';
+                
+                const stageClass = startup.stage === 'Tração' ? 'status-traction' : 'status-mvp';
+                const stageLabel = startup.stage === 'Tração' ? 'EM TRAÇÃO' : 'EM MVP';
+                
+                // Vertical Label Helper
+                let verticalLabel = '';
+                if(startup.category) {
+                    verticalLabel = `<div class="status-badge status-vertical">${startup.category.toUpperCase()}</div>`;
+                }
+
+                let buttonsHtml = '';
+                if (startup.links && startup.links.length > 0) {
+                    startup.links.forEach(link => {
+                        buttonsHtml += `
+                            <a href="${link.url}" target="_blank" class="contact-btn-small">
+                                <i class="fas fa-external-link-alt"></i> ${link.label}
+                            </a>
+                        `;
+                    });
+                } else {
+                    buttonsHtml = `
+                        <a href="https://wa.me/5531999572799?text=Gostaria%20de%20saber%20mais%20sobre%20a%20startup%20${encodeURIComponent(startup.name)}" target="_blank" class="contact-btn-small">
+                            <i class="fab fa-whatsapp"></i> Entre em contato
+                        </a>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="startup-header">
+                        <div class="startup-info">
+                            <div class="startup-logo-placeholder">
+                                <i class="fas ${startup.icon}"></i>
+                            </div>
+                            <div class="startup-title">${startup.name}</div>
+                        </div>
+                        <div class="toggle-icon"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="startup-content">
+                        <div class="content-padding">
+                            <div style="margin-bottom: 10px;">
+                                <div class="status-badge ${stageClass}">${stageLabel}</div>
+                                ${verticalLabel}
+                            </div>
+                            <div class="detail-row">
+                                <strong>A Ideia:</strong>
+                                ${startup.idea}
+                            </div>
+                            <div class="detail-row">
+                                <strong>O MVP:</strong>
+                                ${startup.mvp}
+                            </div>
+                            <div class="detail-row">
+                                <strong>Status Atual:</strong>
+                                ${startup.traction}
+                            </div>
+                            <div style="margin-top: 15px;">
+                                ${buttonsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                const header = card.querySelector('.startup-header');
+                header.addEventListener('click', () => {
+                    document.querySelectorAll('.startup-card').forEach(c => {
+                        if (c !== card) c.classList.remove('active');
+                    });
+                    card.classList.toggle('active');
+                });
+
+                startupGrid.appendChild(card);
+            });
+        }
+
+        // Initial Render
+        renderStartups();
+
+        // Filter Logic
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update Active Class
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Filter
+                const filterValue = btn.getAttribute('data-filter');
+                renderStartups(filterValue);
+            });
+        });
+
+
+        // --- TESTIMONIALS LOGIC ---
+        const testimonialsData = [
+            { text: "Encontrei sócios incríveis aqui. A sinergia foi imediata.", author: "Dev FullStack" },
+            { text: "A ausência de pressão por ROI imediato salvou meu projeto.", author: "Founder EdTech" },
+            { text: "O banco de horas é genial. Troquei design por código.", author: "Designer UX" },
+            { text: "Mentoria invertida com os juniores abriu minha mente.", author: "CEO Veterano" },
+            { text: "Ambiente seguro para falhar e aprender rápido.", author: "Product Owner" },
+            { text: "Finalmente um lugar onde o caos criativo é valorizado.", author: "Artista Digital" },
+            { text: "Consegui validar minha ideia jurídica sem gastar um real.", author: "Advogado Tech" },
+            { text: "A cultura de 'bando' é real. Ninguém fica para trás.", author: "Community Manager" },
+            { text: "Sair do prédio e entrar no santuário foi a melhor decisão.", author: "Arquiteto" },
+            { text: "Aqui a inovação não é gourmetizada, é raiz.", author: "Engenheiro Agrônomo" },
+            { text: "O KriterIO ajudou a blindar meu negócio antes de escalar.", author: "Empreendedor Serial" },
+            { text: "Acesso direto a tendências que o mercado ignora.", author: "Investidor Anjo" },
+            { text: "Troca de experiências brutal. Aprendi em meses o que levaria anos.", author: "Estudante" },
+            { text: "O manifesto anti-frágil mudou meu mindset.", author: "Psicólogo Organizacional" },
+            { text: "Ferramentas como o Veridicus I.A. aceleraram tudo.", author: "Data Scientist" },
+            { text: "Networking sem interesse predador. Raro de ver.", author: "Consultor de Vendas" },
+            { text: "Do domo para o mundo. Graduei minha startup aqui.", author: "Alumni Capivara" },
+            { text: "A simplicidade da entrada (zero barreira) é o diferencial.", author: "Maker" },
+            { text: "Sinto que faço parte de algo maior que um CNPJ.", author: "Voluntário" },
+            { text: "Capivaras unidas jamais serão vencidas pelo mercado tradicional!", author: "Membro Entusiasta" }
+        ];
+
+        let currentTestimonialIndex = 0;
+        const testimonialsGrid = document.getElementById('testimonialsGrid');
+        const loadTestimonialsBtn = document.getElementById('loadTestimonialsBtn');
+
+        // Fisher-Yates Shuffle Algorithm
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function createTestimonialCard(data) {
+            const div = document.createElement('div');
+            div.className = 'testimonial';
+            div.innerHTML = `
+                "${data.text}"
+                <span class="author">- ${data.author}</span>
+            `;
+            return div;
+        }
+
+        function loadMoreTestimonials() {
+            // Check if we have items left
+            if (currentTestimonialIndex >= testimonialsData.length) {
+                loadTestimonialsBtn.textContent = "Todos os depoimentos carregados!";
+                loadTestimonialsBtn.disabled = true;
+                loadTestimonialsBtn.style.opacity = "0.5";
+                loadTestimonialsBtn.style.cursor = "not-allowed";
+                return;
+            }
+
+            // Get next 3 items
+            const endIndex = Math.min(currentTestimonialIndex + 3, testimonialsData.length);
+            for (let i = currentTestimonialIndex; i < endIndex; i++) {
+                const card = createTestimonialCard(testimonialsData[i]);
+                testimonialsGrid.appendChild(card);
+            }
+            
+            // Update index
+            currentTestimonialIndex = endIndex;
+
+            // Hide button if no more items
+            if (currentTestimonialIndex >= testimonialsData.length) {
+                loadTestimonialsBtn.innerHTML = 'Fim dos depoimentos <i class="fas fa-check"></i>';
+                loadTestimonialsBtn.style.opacity = "0.8";
+            }
+        }
+
+        // Init: Shuffle and Load first 3
+        shuffleArray(testimonialsData);
+        loadMoreTestimonials();
+
+        // Event Listener
+        loadTestimonialsBtn.addEventListener('click', loadMoreTestimonials);
+
+    </script>
+</body>
+</html>
